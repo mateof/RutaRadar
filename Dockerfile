@@ -33,7 +33,7 @@ RUN mix compile && mix assets.deploy
 
 COPY config/runtime.exs config/
 COPY rel rel
-RUN mix release
+RUN mix release && chmod 755 _build/prod/rel/ruta_radar/bin/* && chmod -R a+rX _build/prod/rel/ruta_radar
 
 FROM docker.io/alpine:${ALPINE_RUNNER}
 
