@@ -78,7 +78,7 @@ defmodule RutaRadar.Timestamp do
   def tlv(_), do: :error
 
   defp split(tag, len, rest) when byte_size(rest) >= len do
-    <<content::binary-size(len), tail::binary>> = rest
+    <<content::binary-size(^len), tail::binary>> = rest
     {:ok, tag, content, tail}
   end
 

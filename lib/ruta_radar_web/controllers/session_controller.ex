@@ -253,5 +253,4 @@ defmodule RutaRadarWeb.SessionController do
   defp describe(:no_public_url), do: "Configura la dirección pública para usar passkeys."
   defp describe(:insecure), do: "Las passkeys necesitan una dirección pública con https."
   defp describe(:ip_address), do: "Las passkeys necesitan un nombre de dominio, no una IP."
-  defp describe(other), do: inspect(other)
 end
