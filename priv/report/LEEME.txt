@@ -1,0 +1,47 @@
+INFORME DE RUTARADAR
+====================
+
+Este paquete contiene las mediciones de accesibilidad registradas por RutaRadar
+y lo necesario para comprobar que no se han modificado.
+
+Contenido
+---------
+informe.html       Informe legible. Ábrelo en un navegador; se puede imprimir o
+                   guardar como PDF.
+evidencias.jsonl   Cada comprobación, una por línea, con sus datos en bruto.
+incidentes.json    Los incidentes detectados en el periodo.
+manifiesto.json    Huella SHA-256 de cada fichero y de las cadenas.
+manifiesto.tsq     Petición de sello de tiempo (RFC 3161), si se obtuvo.
+manifiesto.tsr     Respuesta de la autoridad de sellado de tiempo (TSA).
+verificar.py       Script para comprobar todo lo anterior.
+
+Cómo se encadenan las comprobaciones
+------------------------------------
+Cada comprobación guarda la huella de la anterior. La huella de una
+comprobación es:
+
+    SHA-256( hash_anterior | fecha_ISO8601 | estado | datos )
+
+uniendo los cuatro valores con el carácter "|". Si alguien borra, cambia o
+inserta una comprobación, la cadena deja de cuadrar a partir de ese punto.
+
+Comprobar la integridad
+-----------------------
+1. Descomprime el ZIP en una carpeta.
+2. Ejecuta:  python3 verificar.py
+
+Comprobar el sello de tiempo
+----------------------------
+El sello prueba que manifiesto.json existía, tal cual, en la fecha que indica
+la TSA. Con OpenSSL y los certificados de la TSA (para freetsa.org:
+https://freetsa.org/files/tsa.crt y https://freetsa.org/files/cacert.pem):
+
+    openssl ts -reply -in manifiesto.tsr -text
+    openssl ts -verify -data manifiesto.json -in manifiesto.tsr \
+        -CAfile cacert.pem -untrusted tsa.crt
+
+Valor como prueba
+-----------------
+Es un registro técnico generado de forma automática. Para un procedimiento
+judicial puede reforzarse con un prestador cualificado de servicios de
+confianza o con un acta notarial.

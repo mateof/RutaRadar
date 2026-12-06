@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="autovia" data-fx="full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href={~p"/images/logo.svg"} type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/overpass-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <.live_title default="RutaRadar" suffix=" · RutaRadar">
+      {assigns[:page_title]}
+    </.live_title>
+
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const dark = window.matchMedia("(prefers-color-scheme: dark)");
+        const read = (key, fallback) => {
+          try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
+        };
+        const write = (key, value) => {
+          try { localStorage.setItem(key, value); } catch (_) {}
+        };
+        const apply = () => {
+          const choice = read("rutaradar:theme", "system");
+          root.dataset.themeChoice = choice;
+          root.dataset.theme = choice === "system" ? (dark.matches ? "autovia" : "carretera") : choice;
+          root.dataset.fx = read("rutaradar:fx", "full");
+          window.dispatchEvent(new CustomEvent("rutaradar:appearance"));
+        };
+        apply();
+        dark.addEventListener("change", apply);
+        window.addEventListener("storage", (e) => e.key && e.key.startsWith("rutaradar:") && apply());
+        window.addEventListener("phx:set-theme", (e) => {
+          write("rutaradar:theme", e.target.dataset.themeOption);
+          apply();
+        });
+        window.addEventListener("phx:set-fx", (e) => {
+          write("rutaradar:fx", e.target.dataset.fxOption);
+          apply();
+        });
+      })();
+    </script>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
+    </script>
+  </head>
+
+  <body class="min-h-screen antialiased">
+    {@inner_content}
+  </body>
+</html>

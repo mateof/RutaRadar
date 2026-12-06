@@ -1,0 +1,41 @@
+services:
+  ruta-radar:
+    image: ${RUTA_RADAR_IMAGE:-ghcr.io/mateof/ruta-radar}:${RUTA_RADAR_VERSION:-latest}
+    container_name: ruta-radar
+    restart: unless-stopped
+    user: "${PUID:-65534}:${PGID:-65534}"
+    ports:
+      - "${PORT:-4100}:4000"
+    environment:
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      PHX_ALLOWED_HOSTS: ${PHX_ALLOWED_HOSTS:-}
+      TZ: ${TZ:-Europe/Madrid}
+      CHECK_INTERVAL_SECONDS: ${CHECK_INTERVAL_SECONDS:-120}
+      RETENTION_DAYS: ${RETENTION_DAYS:-365}
+      ISP: ${ISP:-any}
+      HAYAHORA: ${HAYAHORA:-true}
+      TSA_URL: ${TSA_URL:-https://freetsa.org/tsr}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SSL: ${SMTP_SSL:-false}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-RutaRadar}
+    volumes:
+      - ${DATA_DIR:-./data}:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: ${MEM_LIMIT:-192m}
+    pids_limit: 256
