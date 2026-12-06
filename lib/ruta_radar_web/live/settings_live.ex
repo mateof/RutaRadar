@@ -195,7 +195,6 @@ defmodule RutaRadarWeb.SettingsLive do
     do: "Las passkeys necesitan que la dirección pública use https."
 
   defp passkey_problem(:ip_address), do: "Las passkeys necesitan un nombre de dominio, no una IP."
-  defp passkey_problem(other), do: inspect(other)
 
   @impl true
   def render(assigns) do

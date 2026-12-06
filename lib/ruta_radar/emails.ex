@@ -37,7 +37,7 @@ defmodule RutaRadar.Emails do
 
   defp sender do
     smtp = Settings.smtp()
-    {smtp.from_name || "RutaRadar", smtp.from}
+    {smtp.from_name, smtp.from}
   end
 
   def html(title, lines, url) do
